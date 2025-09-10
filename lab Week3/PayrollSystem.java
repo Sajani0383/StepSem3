@@ -1,0 +1,108 @@
+class Employee {
+    private String empId;
+    private String empName;
+    private String department;
+    private double baseSalary;
+    private String empType;
+    private static int totalEmployees = 0;
+    public Employee(String empName, String department, double baseSalary) {
+        this.empId = generateEmpId();
+        this.empName = empName;
+        this.department = department;
+        this.baseSalary = baseSalary;
+        this.empType = "Full-Time";
+        totalEmployees++;
+    }
+    public Employee(String empName, String department, double hourlyRate, int hours) {
+        this.empId = generateEmpId();
+        this.empName = empName;
+        this.department = department;
+        this.baseSalary = hourlyRate * hours;
+        this.empType = "Part-Time";
+        totalEmployees++;
+    }
+    public Employee(String empName, String department, double fixedAmount, boolean contract) {
+        this.empId = generateEmpId();
+        this.empName = empName;
+        this.department = department;
+        this.baseSalary = fixedAmount;
+        this.empType = "Contract";
+        totalEmployees++;
+    }
+    public double calculateSalary(double bonus) {
+        if (empType.equals("Full-Time")) {
+            return baseSalary + bonus;
+        }
+        return baseSalary;
+    }
+    public double calculateSalary(int hours, double hourlyRate) {
+        if (empType.equals("Part-Time")) {
+            return hours * hourlyRate;
+        }
+        return baseSalary;
+    }
+    public double calculateSalary() {
+        if (empType.equals("Contract")) {
+            return baseSalary;
+        }
+        return baseSalary;
+    }
+    public double calculateTax(double salary) {
+        if (empType.equals("Full-Time")) {
+            return salary * 0.2;
+        }
+        return 0;
+    }
+    public double calculateTax(double salary, double rate) {
+        if (empType.equals("Part-Time")) {
+            return salary * rate;
+        }
+        return 0;
+    }
+    public double calculateTax() {
+        if (empType.equals("Contract")) {
+            return baseSalary * 0.1;
+        }
+        return 0;
+    }
+    public void generatePaySlip(double salary, double tax) {
+        System.out.println("---------- Pay Slip ----------");
+        System.out.println("Employee ID   : " + empId);
+        System.out.println("Name          : " + empName);
+        System.out.println("Department    : " + department);
+        System.out.println("Type          : " + empType);
+        System.out.println("Salary        : " + salary);
+        System.out.println("Tax Deduction : " + tax);
+        System.out.println("Net Pay       : " + (salary - tax));
+        System.out.println("------------------------------");
+    }
+    public void displayEmployeeInfo() {
+        System.out.println("[" + empId + "] " + empName + " - " + empType + " - " + department);
+    }
+    private static String generateEmpId() {
+        return "EMP" + String.format("%03d", totalEmployees + 1);
+    }
+    public static int getTotalEmployees() {
+        return totalEmployees;
+    }
+}
+public class PayrollSystem {
+    public static void main(String[] args) {
+        Employee e1 = new Employee("Alice", "HR", 40000);
+        Employee e2 = new Employee("Bob", "IT", 500, 40);
+        Employee e3 = new Employee("Charlie", "Finance", 30000, true);
+        double salary1 = e1.calculateSalary(5000);
+        double tax1 = e1.calculateTax(salary1);
+        e1.generatePaySlip(salary1, tax1);
+        double salary2 = e2.calculateSalary(40, 500);
+        double tax2 = e2.calculateTax(salary2, 0.15);
+        e2.generatePaySlip(salary2, tax2);
+        double salary3 = e3.calculateSalary();
+        double tax3 = e3.calculateTax();
+        e3.generatePaySlip(salary3, tax3);
+        e1.displayEmployeeInfo();
+        e2.displayEmployeeInfo();
+        e3.displayEmployeeInfo();
+        System.out.println("Total Employees: " + Employee.getTotalEmployees());
+    }
+}
